@@ -13,9 +13,9 @@
 }
 
 .ui-modal-content {
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    background: var(--ui-surface);
+    border-radius: var(--ui-radius-card);
+    box-shadow: var(--ui-shadow-modal);
     padding: 1.5rem;
     width: 320px;
     animation: uiFadeIn .15s ease-out
@@ -32,9 +32,9 @@
 .message-box-content {
     width: min(24rem, calc(100vw - 2rem));
     padding: 1.5rem;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-modal);
     text-align: center;
     animation: uiFadeIn .15s ease-out;
 }
@@ -95,7 +95,7 @@
 
 .ui-modal-btn {
     padding: .5rem 1rem;
-    border-radius: 10px;
+    border-radius: var(--ui-radius-control);
     transition: .2s ease;
     font-weight: 500;
     cursor: pointer;
@@ -144,8 +144,4 @@
 
 .category-kpi-action:hover {
     background: #f3f4f6;
-}
-
-.category-kpi-action:focus {
-    outline: none;
 }

@@ -150,6 +150,10 @@
         padding-bottom: 4px;
     }
 
+    .navbar-links a[aria-current="page"] {
+        box-shadow: inset 3px 0 0 #bfdbfe;
+    }
+
     .navbar-link-icon {
         display: inline-flex;
         flex: 0 0 18px;
@@ -221,9 +225,19 @@
     }
 }
 
-.navbar-links a:hover,
-.navbar-links a:focus-visible {
+.navbar-links a:hover {
     background: rgb(255 255 255 / 12%);
+}
+
+.navbar-links a:focus-visible,
+.navbar-menu-btn:focus-visible {
+    outline: 2px solid #bfdbfe;
+    outline-offset: 2px;
+}
+
+.navbar-links a[aria-current="page"] {
+    background: rgb(255 255 255 / 14%);
+    box-shadow: inset 0 -2px 0 #bfdbfe;
 }
 
 .navbar-links .navbar-admin-item {
@@ -231,8 +245,7 @@
     color: #f9fafb;
 }
 
-.navbar-links .navbar-admin-item:hover,
-.navbar-links .navbar-admin-item:focus-visible {
+.navbar-links .navbar-admin-item:hover {
     background: #111827;
 }
 
@@ -299,6 +312,8 @@
 
     .navbar-balances {
         gap: 3px;
+        min-width: 0;
+        flex-wrap: wrap;
     }
 
     .navbar-top .navbar-balances .navbar-net-balance,
@@ -307,6 +322,7 @@
         padding: 2px 4px;
         font-size: 0.64rem;
     }
+
 }
 
 @media (max-width: 420px) {
@@ -316,5 +332,24 @@
 
     .navbar-brand span {
         display: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .navbar-links a:focus-visible,
+    .navbar-menu-btn:focus-visible {
+        outline-color: Highlight;
+    }
+
+    .navbar-links a[aria-current="page"] {
+        border-bottom: 2px solid Highlight;
+        box-shadow: none;
+    }
+}
+
+@media (forced-colors: active) and (max-width: 768px) {
+    .navbar-links a[aria-current="page"] {
+        border-bottom: 0;
+        border-left: 3px solid Highlight;
     }
 }

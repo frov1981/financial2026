@@ -10,10 +10,10 @@
     z-index: 1000;
     max-height: 200px;
     overflow-y: auto;
-    border: 1px solid var(--ui-gray-300);
-    border-radius: 4px;
-    background: var(--ui-white);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--ui-border-default);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-card);
 }
 
 .record-name-suggestion {

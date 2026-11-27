@@ -47,6 +47,22 @@
 <script>
   const btn = document.getElementById('mobile-menu-btn')
   const menu = document.getElementById('navbar-links')
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/home'
+  let activeLink = null
+
+  menu.querySelectorAll('a[href^="/"]').forEach(link => {
+    const linkPath = link.pathname.replace(/\/+$/, '') || '/home'
+    const isCurrentRoute = linkPath !== '/logout'
+      && (currentPath === linkPath || currentPath.startsWith(`${linkPath}/`))
+
+    if (isCurrentRoute && (!activeLink || linkPath.length > activeLink.pathname.length)) {
+      activeLink = { element: link, pathname: linkPath }
+    }
+  })
+
+  if (activeLink) {
+    activeLink.element.setAttribute('aria-current', 'page')
+  }
 
   btn.addEventListener('click', () => {
     const isExpanded = btn.getAttribute('aria-expanded') === 'true'

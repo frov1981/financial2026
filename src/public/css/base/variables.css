@@ -9,6 +9,17 @@
     --ui-gray-100: #f3f4f6;
     --ui-gray-50: #f9fafb;
 
+    --ui-page-bg: var(--ui-gray-100);
+    --ui-surface: var(--ui-white);
+    --ui-surface-muted: var(--ui-gray-50);
+    --ui-border-subtle: var(--ui-gray-200);
+    --ui-border-default: var(--ui-gray-300);
+    --ui-radius-control: 0.5rem;
+    --ui-radius-card: 1rem;
+    --ui-shadow-card: 0 1px 2px rgb(17 24 39 / 5%), 0 4px 12px rgb(17 24 39 / 4%);
+    --ui-shadow-modal: 0 10px 25px rgb(17 24 39 / 15%);
+    --ui-shadow-action-bar: 0 -4px 12px rgb(17 24 39 / 8%);
+
     --ui-blue-50: #eff6ff;
     --ui-blue-100: #dbeafe;
     --ui-blue-200: #bfdbfe;

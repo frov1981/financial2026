@@ -8,8 +8,8 @@
     width: 100%;
     padding-left: 2.5rem;
     padding-right: 2.5rem;
-    border: 1px solid var(--ui-gray-300);
-    border-radius: 0.5rem;
+    border: 1px solid var(--ui-border-default);
+    border-radius: var(--ui-radius-control);
     font-size: 0.875rem;
     box-sizing: border-box;
 }

@@ -1,5 +1,41 @@
 body.app-body {
     min-height: var(--app-viewport-height, 100vh);
+    background-color: var(--ui-page-bg);
+}
+
+.app-main :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+    select:not(.ui-btn):not(.icon-btn),
+    textarea
+) {
+    border: 1px solid var(--ui-border-default);
+    border-radius: var(--ui-radius-control);
+}
+
+.app-main :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+    select:not(.ui-btn):not(.icon-btn),
+    textarea
+):focus-visible {
+    border-color: var(--ui-blue-600);
+    outline: 2px solid rgb(37 99 235 / 20%);
+    outline-offset: 1px;
+}
+
+.app-main :is(a, button, [role="button"]):focus-visible {
+    outline: 2px solid var(--ui-blue-600);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .app-main :is(a, button, [role="button"]):focus-visible,
+    .app-main :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+        select:not(.ui-btn):not(.icon-btn),
+        textarea
+    ):focus-visible {
+        outline-color: Highlight;
+    }
 }
 
 .app-main {
@@ -54,9 +90,9 @@ body.app-body {
     left: 0;
     z-index: 30;
     padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--ui-gray-200);
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    border-top: 1px solid var(--ui-border-subtle);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-action-bar);
 }
 
 .crud-form-actions-inner {

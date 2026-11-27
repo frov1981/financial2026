@@ -1,34 +1,43 @@
 .ui-table-wrapper {
     overflow-x: auto;
-    border: 1px solid var(--ui-gray-200);
-    border-radius: 0.5rem;
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-surface);
 }
 
 .ui-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--ui-surface);
 }
 
 .ui-table th {
-    background: var(--ui-gray-50);
+    background: var(--ui-surface-muted);
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     text-align: left;
     color: var(--ui-gray-700);
+    border-bottom: 2px solid var(--ui-border-default);
 }
 
 .ui-table th,
 .ui-table td {
     padding: 0.5rem 1rem;
-    border-bottom: 1px solid var(--ui-gray-200);
+    border-bottom: 1px solid var(--ui-border-subtle);
+}
+
+.ui-table tbody tr:nth-child(even) {
+    background-color: var(--ui-surface-muted);
 }
 
 .ui-table tr {
     cursor: pointer;
+    transition: background-color 120ms ease;
 }
 
-.ui-table tr:hover {
-    background-color: var(--ui-gray-100);
+.ui-table tbody tr:hover {
+    background-color: var(--ui-blue-50);
 }
 
 .ui-table tr.tr-selected {
