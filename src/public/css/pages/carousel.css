@@ -101,6 +101,26 @@
   opacity: 0.7;
 }
 
-.home-slide canvas {
-  max-height: 280px;
+.home-chart-container {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, calc(100vh - 17rem), 420px);
+}
+
+.home-chart-container canvas {
+  max-height: none;
+}
+
+.home-chart-container-detail {
+  height: clamp(200px, calc(100vh - 18rem), 360px);
+}
+
+@supports (height: 100dvh) {
+  .home-chart-container {
+    height: clamp(220px, calc(100dvh - 17rem), 420px);
+  }
+
+  .home-chart-container-detail {
+    height: clamp(200px, calc(100dvh - 18rem), 360px);
+  }
 }
