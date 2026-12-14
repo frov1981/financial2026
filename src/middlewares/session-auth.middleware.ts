@@ -11,11 +11,16 @@ import { parseError } from '../utils/error.util'
 export const sessionAuthMiddleware: RequestHandler = async (req: Request, res: Response, next: NextFunction) => {
   const session_user_id = (req.session as any)?.user_id
   const sessionAuthMiddleware_logger = logger.forMethod(sessionAuthMiddleware.name, LOGGER_EVENTS.MIDDLEWARE, session_user_id ?? null)
+  const isApiRequest = req.originalUrl.startsWith('/api/')
+  const respondUnauthorized = () => isApiRequest
+    ? res.status(401).json({ error: 'Autenticación requerida' })
+    : res.redirect('/login')
+
   try {
-    if (session_user_id == null) return res.redirect('/login')
+    if (session_user_id == null) return respondUnauthorized()
 
     const user = await AppDataSource.getRepository(User).findOneBy({ id: session_user_id })
-    if (!user) return res.redirect('/login')
+    if (!user) return respondUnauthorized()
 
     const auth_req = req as AuthRequest
     auth_req.user = user
@@ -28,6 +33,7 @@ export const sessionAuthMiddleware: RequestHandler = async (req: Request, res: R
     next()
   } catch (error) {
     sessionAuthMiddleware_logger.error('Error autenticando sesión', parseError(error))
+    if (isApiRequest) return res.status(500).json({ error: 'Error al autenticar la solicitud' })
     return res.redirect('/login')
   }
 }

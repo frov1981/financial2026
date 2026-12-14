@@ -29,6 +29,8 @@ import notificationRoutes from './routes/notification.route'
 import devicePreferencesRoutes from './routes/device-preferences.route'
 import settingsRoutes from './routes/settings.route'
 import adminRoutes from './routes/admin.route'
+import apiV1AccountsRoutes from './api/v1/accounts.route'
+import apiV1AuthRoutes from './api/v1/auth.route'
 
 export const app = express()
 const isProd = process.env.NODE_ENV === 'production'
@@ -99,7 +101,14 @@ app.use(csrfTokenMiddleware)
    Routes
 ======================= */
 app.use('/', authRoutes)
+const apiV1Router = express.Router()
+apiV1Router.use('/auth', apiV1AuthRoutes)
+apiV1Router.use(sessionAuthMiddleware)
+apiV1Router.use(apiLimiter)
+apiV1Router.use('/accounts', apiV1AccountsRoutes)
+app.use('/api/v1', apiV1Router)
 app.use('/', homeRoutes)
+
 const protectedRouter = express.Router()
 protectedRouter.use(sessionAuthMiddleware)
 protectedRouter.use(injectNetBalance)
