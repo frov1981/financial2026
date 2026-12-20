@@ -5,6 +5,7 @@ declare module 'express-session' {
     user_id?: number
     timezone?: string
     pending2FAUserId?: number
+    pendingPasswordChangeUserId?: number
     csrfToken?: string
   }
   

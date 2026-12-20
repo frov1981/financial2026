@@ -1,7 +1,7 @@
 import { LOGGER_EVENTS } from '../utils/logger-events'
 import { performance } from 'perf_hooks';
 import { AppDataSource } from "../config/typeorm.datasource";
-import type { DTOCategoriesResponse, DTOCategory } from "../dto/dto";
+import type { DTOCategoriesResponse, DTOCategory, DTOCategoryGroupWithCategories } from "../dto/dto";
 import { Category } from "../entities/Category.entity";
 import { AuthRequest } from "../types/auth-request";
 import { logger as root_logger } from '../utils/logger.util';
@@ -156,4 +156,27 @@ export const getCategoriesForApi = async (auth_req: AuthRequest): Promise<DTOCat
     cache_categories_logger.debug(`method=[${getCategoriesForApi.name}], cacheKey=[${cache_key}], user=[${user_id}], entity=[category], count=[${categories.length}], elapsedTime=[${duration_sec.toFixed(4)}]`)
     cache.set(cache_key, categories)
     return { categories, metadata: { source: 'database', number_of_rows: categories.length } }
+}
+
+export const getCategoriesGroupedForApi = async (auth_req: AuthRequest): Promise<DTOCategoryGroupWithCategories[]> => {
+    const { categories } = await getCategoriesForApi(auth_req)
+    const groups = new Map<number, DTOCategoryGroupWithCategories>()
+
+    for (const category of categories) {
+        if (!category.category_group) continue
+
+        let group = groups.get(category.category_group.id)
+        if (!group) {
+            group = {
+                id: category.category_group.id,
+                name: category.category_group.name,
+                categories: []
+            }
+            groups.set(group.id, group)
+        }
+
+        group.categories.push(category)
+    }
+
+    return Array.from(groups.values())
 }

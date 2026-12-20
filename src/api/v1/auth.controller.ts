@@ -9,7 +9,8 @@ import { compareCode } from '../../utils/auth-code.util'
 import { LOGGER_EVENTS } from '../../utils/logger-events'
 import { parseError } from '../../utils/error.util'
 import { logger } from '../../utils/logger.util'
-import { regenerateSession, saveSession } from '../../controllers/2fa/2fa.auxiliar'
+import { beginPasswordChangeSession, regenerateSession, saveSession } from '../../controllers/2fa/2fa.auxiliar'
+import { isPasswordChangeRequired } from '../../policies/password-expiration.policy'
 
 export const apiLogin: RequestHandler = async (req: Request, res: Response) => {
   const apiLogin_logger = logger.forMethod(apiLogin.name, LOGGER_EVENTS.AUTH)
@@ -24,7 +25,7 @@ export const apiLogin: RequestHandler = async (req: Request, res: Response) => {
   try {
     const user = await AppDataSource.getRepository(User).findOne({
       where: { name: username },
-      select: ['id', 'email', 'password_hash', 'name', 'created_at']
+      select: ['id', 'email', 'password_hash', 'name', 'created_at', 'password_changed_at']
     })
 
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
@@ -32,6 +33,15 @@ export const apiLogin: RequestHandler = async (req: Request, res: Response) => {
     }
 
     if (process.env.MAIL_SKIP_2FA === 'true') {
+      if (isPasswordChangeRequired(user.password_changed_at)) {
+        await beginPasswordChangeSession(req, user.id, timezone)
+        return res.status(428).json({
+          authenticated: false,
+          passwordChangeRequired: true,
+          csrfToken: req.session.csrfToken
+        })
+      }
+
       await regenerateSession(req)
       req.session.user_id = user.id
       req.session.timezone = timezone
@@ -90,6 +100,24 @@ export const apiVerify2FA: RequestHandler = async (req: Request, res: Response) 
 
     const preservedTimezone = req.session.timezone
     delete req.session.pending2FAUserId
+
+    const user = await AppDataSource.getRepository(User).findOne({
+      where: { id: pendingUserId },
+      select: ['id', 'password_changed_at']
+    })
+    if (!user) {
+      return res.status(401).json({ error: 'Usuario no encontrado' })
+    }
+
+    if (isPasswordChangeRequired(user.password_changed_at)) {
+      await beginPasswordChangeSession(req, pendingUserId, preservedTimezone)
+      return res.status(428).json({
+        authenticated: false,
+        passwordChangeRequired: true,
+        csrfToken: req.session.csrfToken
+      })
+    }
+
     await regenerateSession(req)
     req.session.user_id = pendingUserId
     req.session.timezone = preservedTimezone

@@ -23,6 +23,10 @@
         <p class="login-error" role="alert"><%= error %></p>
       <% } %>
 
+      <% if (typeof message !== 'undefined' && message) { %>
+        <p class="login-hint" role="status"><%= message %></p>
+      <% } %>
+
       <form method="POST" action="/login" class="login-form">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 

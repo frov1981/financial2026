@@ -31,6 +31,9 @@ import settingsRoutes from './routes/settings.route'
 import adminRoutes from './routes/admin.route'
 import apiV1AccountsRoutes from './api/v1/accounts.route'
 import apiV1AuthRoutes from './api/v1/auth.route'
+import apiV1CategoriesRoutes from './api/v1/categories.route'
+import apiV1TransactionsRoutes from './api/v1/transactions.route'
+import apiV1PayablesRoutes from './api/v1/payables.route'
 
 export const app = express()
 const isProd = process.env.NODE_ENV === 'production'
@@ -106,6 +109,9 @@ apiV1Router.use('/auth', apiV1AuthRoutes)
 apiV1Router.use(sessionAuthMiddleware)
 apiV1Router.use(apiLimiter)
 apiV1Router.use('/accounts', apiV1AccountsRoutes)
+apiV1Router.use('/categories', apiV1CategoriesRoutes)
+apiV1Router.use('/transactions', apiV1TransactionsRoutes)
+apiV1Router.use('/payables', apiV1PayablesRoutes)
 app.use('/api/v1', apiV1Router)
 app.use('/', homeRoutes)
 

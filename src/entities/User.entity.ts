@@ -24,6 +24,9 @@ export class User {
   @Column({ select: false })
   password_hash!: string
 
+  @Column({ type: 'datetime', nullable: true })
+  password_changed_at!: Date | null
+
   @Column()
   name!: string
 

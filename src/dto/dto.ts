@@ -84,6 +84,12 @@ export type DTOCategoriesResponse = {
     }
 }
 
+export type DTOCategoryGroupWithCategories = {
+    id: number
+    name: string
+    categories: DTOCategory[]
+}
+
 export type DTOPayable = {
     id: number
     name: string

@@ -8,6 +8,9 @@ import { logger } from '../../utils/logger.util'
 import { getAvailableYearsKpi, getBalanceKpi, getCashSummary, getChartDataLast6MonthsBalance, getChartDataLast6YearsBalance, getChartDataLast6YearsPayable, getKpisGlobalBalance, getKpisLast6MonthsBalance, getPayableSummary, getTrendKpi, getReceivableSummary, getCategoryKpi, getCategoryKpiDetail, getCategoryGroupKpi, getCategoryGroupKpiDetail } from './home.auxiliar'
 
 export const routeToPageRoot = (req: Request, res: Response) => {
+  if (req.session.pendingPasswordChangeUserId != null) {
+    return res.redirect('/change-password')
+  }
   if ((req.session as any)?.user_id != null) {
     return res.redirect('/home')
   }
@@ -15,7 +18,15 @@ export const routeToPageRoot = (req: Request, res: Response) => {
 }
 
 export const routeToPageLogin = (req: Request, res: Response) => {
-  res.render('pages/login/form', { error: null })
+  if (req.session.pendingPasswordChangeUserId != null) {
+    return res.redirect('/change-password')
+  }
+  res.render('pages/login/form', {
+    error: null,
+    message: req.query.passwordChanged === '1'
+      ? 'Contraseña actualizada. Inicia sesión con tu nueva contraseña.'
+      : null
+  })
 }
 
 export const routeToPageHome = async (req: Request, res: Response) => {

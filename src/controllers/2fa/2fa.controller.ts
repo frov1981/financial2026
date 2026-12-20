@@ -11,7 +11,8 @@ import { AuthRequest } from '../../types/auth-request'
 import { compareCode } from '../../utils/auth-code.util'
 import { parseError } from '../../utils/error.util'
 import { logger } from '../../utils/logger.util'
-import { regenerateSession, saveSession } from './2fa.auxiliar'
+import { beginPasswordChangeSession, regenerateSession, saveSession } from './2fa.auxiliar'
+import { isPasswordChangeRequired } from '../../policies/password-expiration.policy'
 
 export const show2FA = (req: Request, res: Response) => {
   if (req.session.pending2FAUserId == null) {
@@ -55,6 +56,19 @@ export const verify2FA = async (req: Request, res: Response) => {
     const preservedTimezone = req.session.timezone
     delete req.session.pending2FAUserId
 
+    const user = await AppDataSource.getRepository(User).findOne({
+      where: { id: pendingUserId },
+      select: ['id', 'password_changed_at']
+    })
+    if (!user) {
+      return res.redirect('/login')
+    }
+
+    if (isPasswordChangeRequired(user.password_changed_at)) {
+      await beginPasswordChangeSession(req, pendingUserId, preservedTimezone)
+      return res.redirect('/change-password')
+    }
+
     try {
       await regenerateSession(req)
     } catch (error) {
@@ -82,7 +96,7 @@ export const verify2FA = async (req: Request, res: Response) => {
 export const apiForValidatingLogin = async (req: Request, res: Response) => {
   const apiForValidatingLogin_logger = logger.forMethod(apiForValidatingLogin.name, LOGGER_EVENTS.AUTH)
   try {
-    const selected_fields: (keyof User)[] = ['id', 'email', 'password_hash', 'name', 'created_at']
+    const selected_fields: (keyof User)[] = ['id', 'email', 'password_hash', 'name', 'created_at', 'password_changed_at']
     const timezone = String(req.body.timezone || 'UTC')
     const { username, password } = req.body
     const user_repo = AppDataSource.getRepository(User)
@@ -99,6 +113,11 @@ export const apiForValidatingLogin = async (req: Request, res: Response) => {
     }
 
     if (process.env.MAIL_SKIP_2FA === 'true') {
+      if (isPasswordChangeRequired(user.password_changed_at)) {
+        await beginPasswordChangeSession(req, user.id, timezone)
+        return res.redirect('/change-password')
+      }
+
       await regenerateSession(req)
       req.session.user_id = user.id
       req.session.timezone = timezone
